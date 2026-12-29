@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spin the egg: playable ad concept</title>
+<meta name="claude:search" content="A playable ad concept prototype: free the chick by shooting away its 3D block shell. Coloured shooters fire balls at their own colour, and you spin the egg to show them hidden sides. Has three A/B variants, a button that plays a sample run and a live list of the ad events it would report. Also called a playable ad demo, interactive ad mock-up or HTML5 mini game.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<style>
+:root{--deep:#123c4a;--sea:#1b5a69;--ink:#0d2a34;--paper:#fff6e6;--pink:#ff5d8f;--sun:#ffc531}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--paper);font:16px/1.5 Fredoka,system-ui,sans-serif;font-weight:500;color-scheme:dark}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+main{max-width:1000px;margin:auto;padding:20px 16px;display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:760px){main #ad{position:relative;top:0}main{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+#ad{position:sticky;top:16px;height:min(780px,calc(100vh - 40px));min-height:560px;border-radius:34px;overflow:hidden;background:var(--sea);touch-action:none;user-select:none;-webkit-user-select:none}
+#ad canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#say{position:absolute;top:18px;left:0;right:0;text-align:center;font-size:30px;line-height:1.05;font-weight:700;pointer-events:none;padding:0 56px;text-wrap:balance}
+#mute{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:#0003;z-index:3}
+#mute svg{width:20px;height:20px;display:block;margin:auto}
+#hand{position:absolute;left:50%;top:47%;width:54px;pointer-events:none;animation:swipe 1.5s ease-in-out infinite}
+#hand.tap{animation:tap .8s ease-in-out infinite}
+@keyframes swipe{0%,100%{transform:translateX(-95px)}50%{transform:translateX(45px)}}
+@keyframes tap{0%,100%{transform:translate(0,8px)}50%{transform:translate(0,-4px)}}
+#dock{position:absolute;left:0;right:0;bottom:0;padding:10px 14px 16px;background:var(--ink)}
+#bench,#tray{display:grid;grid-template-columns:repeat(3,minmax(0,84px));justify-content:center;gap:8px}
+#bench{margin-bottom:12px}
+.slot{height:52px;border-radius:14px;background:#ffffff1c;box-shadow:inset 0 3px 0 #0004}
+.sh{display:grid;place-items:center;width:100%;height:52px;border-radius:14px;color:var(--ink);font-weight:700;font-size:20px;box-shadow:inset 0 -6px 0 #0002}
+#tray.first [data-c]:not([data-c="1"]){opacity:.3}
+#tray .sh:nth-child(n+4){height:26px;font-size:14px;opacity:.55;pointer-events:none;box-shadow:none}
+.wait{animation:wob .5s infinite}
+@keyframes wob{50%{transform:rotate(3deg)}}
+#bench.full .slot{box-shadow:0 0 0 3px var(--pink)}
+#end{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:26px;text-align:center;z-index:2}
+#end.on{display:flex}
+#end b{font-size:34px;line-height:1.05}
+#cta{background:var(--sun);color:var(--ink);font-weight:700;font-size:24px;padding:14px 44px;border-radius:999px;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+#again{background:#ffffff22;padding:10px 20px;border-radius:999px;min-height:44px}
+</style>
+<section id="ad" aria-label="Playable ad prototype">
+  <div id="say">Tap the blue!</div>
+  <button id="mute" aria-label="Sound on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="wave" d="M17 9c1.6 1.8 1.6 4.2 0 6"/></svg></button>
+  <svg id="hand" viewBox="0 0 48 56" aria-hidden="true"><path d="M17 4c3 0 5 2 5 5v15l3-1c2 0 4 1 4 3 3-1 5 0 6 3 3 0 5 2 5 5v6c0 8-5 13-13 13h-3c-5 0-8-2-11-6L4 35c-2-3 1-7 5-5l3 2V9c0-3 2-5 5-5z" fill="#fff" stroke="#0d2a34" stroke-width="2.5" stroke-linejoin="round"/></svg>
+  <div id="dock"><div id="bench"></div><div id="tray"></div></div>
+  <div id="end"><b id="endt">The chick is free! Who is in the next one?</b><button id="cta">Play now</button><button id="again">Replay</button></div>
+</section>
+<style>
+#side h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 12px;font-weight:700}
+#side p{margin:0 0 18px;max-width:56ch}
+#how{margin:0 0 18px;padding-left:1.3em;max-width:56ch}#how li{padding:3px 0}
+#watch{background:var(--paper);color:var(--ink);font-weight:700;border-radius:999px;min-height:44px;padding:8px 22px;margin-bottom:22px}
+#vars{display:grid;gap:8px;margin-bottom:22px}
+#vars button{text-align:left;background:var(--sea);border-radius:16px;padding:12px 16px;min-height:44px}
+#vars button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+#vars b{display:block;font-weight:700}
+#side h2{font-size:20px;margin:0 0 6px}
+#log{list-style:none;margin:0 0 18px;padding:0;min-height:112px;font-size:15px}
+#log li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff2b;padding:5px 0}
+small{font-size:14px;opacity:.85;display:block;max-width:60ch}
+</style>
+<section id="side">
+  <h1>Spin the egg</h1>
+  <p>A chick is stuck in a shell of coloured blocks. Shoot the shell away to free it.</p>
+  <ol id="how"><li>Tap a shooter. It fires at blocks of its own colour.</li><li>It can only hit what it can see. If its colour is on the back, spin the egg with your finger.</li><li>Clear every block and the chick is free.</li></ol>
+  <button id="watch">Watch a sample run</button>
+  <div id="vars"></div>
+  <h2>Events this ad would report</h2>
+  <ul id="log"></ul>
+  <small>Concept prototype for a job application. All shapes and artwork are original. It is not made by, or connected to, any game studio, and the Play now button does not open a store.</small>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), ad=$('ad');
+const COL={pink:0xff5d8f,blue:0x4cc3ff,green:0x7bdc5a,cream:0xfff0d2};
+const css=c=>'#'+COL[c].toString(16).padStart(6,'0');
+const VARS=[
+ ['A','Chick in view (control)','A hole in the shell shows the chick from the first second, so the goal is clear.'],
+ ['B','Nearly stuck','Two of the three waiting spots are already taken, so the first move is a spin.'],
+ ['C','Surprise inside','The shell is closed. You find out who is in there only by finishing.']];
+let variant='A';
+
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio||1,2)); ad.prepend(ren.domElement);
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(34,1,.1,100);
+cam.position.set(0,3.2,27);
+scene.add(new THREE.HemisphereLight(0xffffff,0x4a7f8c,.85));
+const sun=new THREE.DirectionalLight(0xffffff,.55); sun.position.set(6,12,14); scene.add(sun);
+const root=new THREE.Group(); scene.add(root);
+const box=new THREE.BoxGeometry(.94,.94,.94);
+const mat={}; for(const k in COL) mat[k]=new THREE.MeshLambertMaterial({color:COL[k]});
+mat.chick=new THREE.MeshLambertMaterial({color:0xffc531}); mat.beak=new THREE.MeshLambertMaterial({color:0xff7a2f}); mat.eye=new THREE.MeshLambertMaterial({color:0x0d2a34});
+const DIRS=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].map(d=>new THREE.Vector3(...d));
+function size(){const w=ad.clientWidth,h=ad.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;
+  cam.position.z=31*Math.max(1,.5/(w/h)); cam.lookAt(0,-1.6,0);cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(ad); size();
+
+let vox,chick,bits,bench,tray,spin,vel,drag,t0,first,over,fired,shownBack,last,stuck,taps,lastHit,pitch;
+const key=(x,y,z)=>x+','+y+','+z;
+function log(n){if(t0==null)return;const li=document.createElement('li');li.innerHTML='<span></span><span></span>';
+  li.children[0].textContent=n;li.children[1].textContent=((performance.now()-t0)/1000).toFixed(1)+' s';$('log').append(li)}
+
+function build(){
+  balls.forEach(b=>scene.remove(b.m));balls=[];hint='';auto=false;calm=now0();
+  root.clear(); vox=new Map(); bits=[]; chick=new THREE.Group();
+  const add=(x,y,z,c)=>{const m=new THREE.Mesh(box,mat[c]);m.position.set(x,y,z);root.add(m);vox.set(key(x,y,z),{x,y,z,c,m})};
+  const inside=(x,y,z,g)=>{const ry=5.2-g,rx=(4.15-g)*(1-.045*y);return (x*x+z*z)/(rx*rx)+y*y/(ry*ry)<=1};
+  for(let x=-5;x<=5;x++)for(let y=-6;y<=6;y++)for(let z=-5;z<=5;z++){
+    if(!inside(x,y,z,0))continue;
+    if(!inside(x,y,z,1)) add(x,y,z, z<=-1?'pink':(y>=0?'blue':'green'));
+    else if(!inside(x,y,z,2)) add(x,y,z,'cream');
+  }
+  const cb=(x,y,z,m,q=.5)=>{const b=new THREE.Mesh(box,mat[m]);b.position.set(x,y,z);b.scale.setScalar(q);chick.add(b)};
+  const body=(x,y,z)=>{const r=y>.4?1.25:1.7;return (x*x+z*z)/(r*r)+(y>.4?((y-1)/1.35)**2:((y+.8)/1.6)**2)<=1};
+  for(let x=-2;x<=2;x+=.5)for(let y=-2.5;y<=2.5;y+=.5)for(let z=-2;z<=2;z+=.5)
+    if(body(x,y,z)&&![[.5,0,0],[-.5,0,0],[0,.5,0],[0,-.5,0],[0,0,.5],[0,0,-.5]].every(d=>body(x+d[0],y+d[1],z+d[2]))) cb(x,y,z,'chick');
+  cb(-.5,1.25,1.25,'eye',.42);cb(.5,1.25,1.25,'eye',.42);cb(0,.85,1.45,'beak',.5);cb(0,2.6,0,'chick',.35);
+  cb(-1.9,-.6,.2,'chick',.7);cb(1.9,-.6,.2,'chick',.7);cb(-.6,-2.5,.5,'beak',.5);cb(.6,-2.5,.5,'beak',.5);
+  root.add(chick);
+  if(variant!=='C') for(const [k,v] of [...vox]) if(v.z>0&&Math.hypot(v.x,v.y-.5)<2.1){root.remove(v.m);vox.delete(k)}
+  const n={}; for(const v of vox.values()) n[v.c]=(n[v.c]||0)+1;
+  const plan=['pink','blue','cream','cream','green'], cnt={}, seen={};
+  plan.forEach(p=>cnt[p]=(cnt[p]||0)+1);
+  tray=[[],[],[]];
+  plan.forEach((p,i)=>{seen[p]=(seen[p]||0)+1;const q=Math.floor(n[p]/cnt[p]);tray[i%3].push({c:p,n:seen[p]===cnt[p]?n[p]-q*(cnt[p]-1):q})});
+  bench=[null,null,null];tray.flat().forEach(q=>q.idle=0);
+  if(variant==='B'){bench[0]=tray[2].shift();bench[1]=tray[0].shift()}
+  spin=0;vel=0;drag=null;t0=null;first=over=fired=shownBack=false;stuck=0;taps=0;lastHit=null;pitch=0;last=performance.now();
+  $('log').innerHTML='';$('end').className='';$('dock').style.display='';$('hand').style.display='';$('hand').className='';
+    draw();
+  if(variant==='B'){say('Free the chick! Pink is on the back');swipe()}
+  else{say(variant==='C'?'Who is in there? Tap blue':'Free the chick! Tap blue');point(1);$('tray').className='first'}
+}
+const say=s=>$('say').textContent=s;
+function swipe(){const h=$('hand');h.className='';h.style.display='';h.style.left='50%';h.style.top='36%'}
+function point(c){const h=$('hand');h.className='tap';h.style.display='';const r=$('tray').children[c].getBoundingClientRect(),a=ad.getBoundingClientRect();
+  h.style.left=(r.left-a.left+r.width*.45)+'px';h.style.top=(r.top-a.top+22)+'px'}
+function draw(){
+  $('bench').innerHTML=bench.map(b=>b?`<div class="sh${b.idle>.5?' wait':''}" style="background:${css(b.c)}">${b.n}</div>`:'<div class="slot"></div>').join('');
+  let h='';for(let r=0;r<2;r++)for(let c=0;c<3;c++){const s=tray[c][r];
+    h+=s?(r?`<div class="sh" style="background:${css(s.c)}">${s.n}</div>`:`<button class="sh" data-c="${c}" aria-label="${s.c} shooter, ${s.n} shots" style="background:${css(s.c)}">${s.n}</button>`):'<span></span>'}
+  $('tray').innerHTML=h;
+}
+function start(){if(t0==null){t0=performance.now();log('First touch')}}
+
+$('tray').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-c]');if(!b||over)return;e.stopPropagation();use(+b.dataset.c)});
+$('tray').addEventListener('keydown',e=>{const b=e.target.closest('[data-c]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();use(+b.dataset.c)}});
+function use(c){start();const i=bench.indexOf(null);if(i<0){$('bench').className='full';return}
+  const s=tray[c].shift();if(!s)return;s.idle=0;bench[i]=s;taps++;if(taps===1)log('First shooter used');
+  $('hand').style.display='none';say('');$('tray').className='';hint='';calm=now0();beep(300);draw()}
+ad.addEventListener('pointerdown',e=>{auto=false;if(over||e.target.closest('button,#dock'))return;start();drag={x:e.clientX};ad.setPointerCapture(e.pointerId)});
+ad.addEventListener('pointermove',e=>{if(!drag)return;const d=(e.clientX-drag.x)*.0125;drag.x=e.clientX;spin+=d;vel=d*30;drag.m=(drag.m||0)+Math.abs(d);
+  if(!first&&drag.m>.6){first=true;log('First spin')}});
+const up=()=>drag=null; ad.addEventListener('pointerup',up);ad.addEventListener('pointercancel',up);
+
+const v3=new THREE.Vector3(), toCam=new THREE.Vector3();
+const lc=new THREE.Vector3(), st=new THREE.Vector3();
+function blocked(v){st.set(v.x,v.y,v.z);const d=lc.clone().sub(st).normalize().multiplyScalar(.35);
+  for(let i=0;i<32;i++){st.add(d);const X=Math.round(st.x),Y=Math.round(st.y),Z=Math.round(st.z);if((X!==v.x||Y!==v.y||Z!==v.z)&&vox.has(key(X,Y,Z)))return true}return false}
+function target(c){let best=null,bd=1e9;root.updateMatrixWorld();root.worldToLocal(lc.copy(cam.position));
+  for(const v of vox.values()){if(v.c!==c)continue;
+    v.m.getWorldPosition(v3);toCam.copy(cam.position).sub(v3).normalize();let ok=false;
+    for(const d of DIRS){if(vox.has(key(v.x+d.x,v.y+d.y,v.z+d.z)))continue;if(v3.copy(d).applyQuaternion(root.quaternion).dot(toCam)>.3){ok=true;break}}
+    if(!ok||blocked(v))continue;const q=lastHit?Math.hypot(v.x-lastHit.x,v.y-lastHit.y,v.z-lastHit.z):-v.y;if(q<bd){bd=q;best=v}}
+  return best}
+const NAME={pink:'Pink',blue:'Blue',green:'Green',cream:'White'}, ballGeo=new THREE.SphereGeometry(.42,10,8);
+let balls=[],hint='',calm=0,auto=false; const now0=()=>performance.now();
+function shoot(v,i){vox.delete(key(v.x,v.y,v.z));lastHit=v;const e=$('bench').children[i].getBoundingClientRect(),a=ad.getBoundingClientRect();
+  const p=new THREE.Vector3((e.left+e.width/2-a.left)/a.width*2-1,1-(e.top-a.top)/a.height*2,.5).unproject(cam).sub(cam.position).normalize().multiplyScalar(cam.position.z-6).add(cam.position);
+  const m=new THREE.Mesh(ballGeo,mat[v.c]);m.position.copy(p);scene.add(m);balls.push({m,p,v,t:0})}
+function guide(){const w=bench.find(b=>b&&b.idle>.7),full=bench.every(b=>b&&b.idle>.7);
+  if(full&&!stuck){stuck=1;$('bench').className='full';log('Near fail')} if(!full&&stuck){stuck=0;$('bench').className=''}
+  let h=''; if(w)h=full?'No free spot. Spin the egg!':NAME[w.c]+(w.c==='cream'&&![...vox.values()].some(v=>v.c==='cream'&&open(v))?' is under the shell. Use another':' is hiding. Spin the egg!');
+  else if(!bench.some(b=>b)&&now0()-calm>1800)h='Tap the next colour';
+  if(h===hint)return;hint=h;say(h);$('hand').style.display='none';
+  if(h.includes('Spin'))swipe();else if(h.startsWith('Tap')){const c=['blue','pink','green','cream'].map(k=>[0,1,2].find(i=>tray[i][0]&&tray[i][0].c===k)).find(i=>i!=null);if(c!=null)point(c)}}
+const open=v=>DIRS.some(d=>!vox.has(key(v.x+d.x,v.y+d.y,v.z+d.z)));
+let nextTap=0,turn=0;
+function drive(now,dt){if(turn>0){const d=Math.min(turn,dt*3);spin+=d;turn-=d}
+  else if(bench.some(b=>b&&b.idle>.5)){turn=1.6;first=true}
+  else if(now>nextTap&&!bench.some(b=>b)){nextTap=now+900;const c=['blue','pink','green','cream'].map(k=>[0,1,2].find(i=>tray[i][0]&&tray[i][0].c===k)).find(i=>i!=null);if(c!=null)use(c)}}
+$('watch').onclick=()=>{build();auto=true;turn=0;nextTap=now0()+1600;if(innerWidth<761)ad.scrollIntoView({behavior:'smooth'})};
+function pop(v){const p=v.m.position.clone();v.m.userData={v:p.normalize().multiplyScalar(9).add(new THREE.Vector3((Math.random()-.5)*5,5,(Math.random()-.5)*5)),l:.55};bits.push(v.m);pitch=(pitch+1)%14;beep(420+pitch*45)}
+
+let ac=null,muted=false;
+function beep(f){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+  o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.6,t+.06);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.08);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.09)}catch(e){}}
+$('mute').onclick=()=>{muted=!muted;$('wave').style.display=muted?'none':''};
+
+function finish(win){over=true;log(win?'Egg opened':'Time limit, end card');$('dock').style.display='none';$('hand').style.display='none';$('bench').className='';
+  say('');$('endt').textContent=win?'The chick is free! Who is in the next one?':'So close. Free the chick!';setTimeout(()=>{$('end').className='on';log('End card shown')},win?1400:300)}
+$('cta').onclick=()=>log('Play now tapped');$('again').onclick=build;
+
+let acc=0;
+function tick(now){now=performance.now();
+  requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!drag){spin+=vel*dt;vel*=Math.pow(.05,dt);if(t0==null)spin=Math.sin(now/900)*.3;else if(over){const g=Math.round(spin/6.2832)*6.2832+Math.sin(now/700)*.4;spin+=(g-spin)*Math.min(1,dt*4)}}
+  root.rotation.y=spin;root.position.y=0;chick.position.y=over?Math.abs(Math.sin(now/220))*1.2:0;
+  if(first&&!shownBack&&Math.cos(spin)<-.2){shownBack=true;log('Hidden side found')}
+  if(auto&&!over)drive(now,dt);
+  if(!over&&t0!=null){acc+=dt;let ch=false;
+    if(acc>.034){const step=acc;acc=0;bench.forEach((b,i)=>{if(!b)return;const v=target(b.c);
+      if(v){shoot(v,i);b.n--;if(b.idle>.5)ch=true;b.idle=0;ch=true;if(b.n<=0)bench[i]=null}
+      else{const w=b.idle;b.idle+=step;if(w<=.5&&b.idle>.5)ch=true}});
+      guide();
+      if(ch)draw();
+      if(!vox.size&&!balls.length)finish(true);else if(t0!=null&&now-t0>40000)finish(false)}}
+  for(let i=balls.length;i--;){const b=balls[i];b.t+=dt/.2;b.v.m.getWorldPosition(v3);b.m.position.lerpVectors(b.p,v3,Math.min(1,b.t));if(b.t>=1){scene.remove(b.m);balls.splice(i,1);pop(b.v)}}
+  for(let i=bits.length;i--;){const m=bits[i],u=m.userData;u.l-=dt;u.v.y-=30*dt;m.position.addScaledVector(u.v,dt);m.scale.setScalar(Math.max(.01,u.l*1.8));if(u.l<=0){root.remove(m);bits.splice(i,1)}}
+  ren.render(scene,cam);
+}
+function pick(){ $('vars').innerHTML=VARS.map(v=>`<button data-v="${v[0]}" aria-pressed="${v[0]===variant}"><b>${v[0]}. ${v[1]}</b>${v[2]}</button>`).join('')}
+$('vars').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;variant=b.dataset.v;pick();build()};
+pick();build();requestAnimationFrame(tick);
+window.__s=()=>({left:vox.size,bench,tray,over,spin});window.__spin=v=>spin=v;
+}
+</script>
+</body>
+</html>
