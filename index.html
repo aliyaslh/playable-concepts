@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Find the cat: playable ad concept</title>
+<meta name="claude:search" content="A playable ad concept prototype: a messy living room with a cat hidden under the pile. Tap things to sort them into baskets, three of a kind, until the cat appears. Has three A/B variants, a button that plays a sample run and a live list of the ad events it would report. Also called a tidy-up sorting mini game or HTML5 interactive ad demo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{--ink:#3a2230;--cream:#fff3dc;--honey:#ffcf87;--coral:#ff6a4d;--teal:#2f7c80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--cream);font:500 17px/1.45 "Baloo 2",system-ui,sans-serif;color-scheme:dark}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+main{max-width:1000px;margin:auto;padding:20px 16px;display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);gap:18px;padding:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+#ad{position:relative;border-radius:30px;overflow:hidden;background:var(--honey);touch-action:manipulation;user-select:none;-webkit-user-select:none;width:100%;max-width:390px;margin-inline:auto}
+@media(min-width:761px){#ad{position:sticky;top:16px;max-width:min(390px,calc((100vh - 40px)*.513))}}
+#ad svg.game{display:block;width:100%;height:auto}
+.it{cursor:pointer;transition:transform .38s cubic-bezier(.3,.8,.4,1)}
+.it.drop{transition:transform .5s cubic-bezier(.4,0,.9,.6)}
+.it.hint>g{animation:wig .35s 6}
+@keyframes wig{25%{transform:rotate(8deg)}75%{transform:rotate(-8deg)}}
+.bk{transition:transform .3s}
+#cat{transition:transform .55s cubic-bezier(.3,1.3,.5,1)}
+#tail{transform-origin:236px 520px;animation:tail 1.1s ease-in-out infinite}
+@keyframes tail{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(12deg)}}
+.eye{transform-box:fill-box;transform-origin:center;transition:transform .15s}
+.shut .eye{transform:scaleY(.08)}
+#vase{transition:transform .65s cubic-bezier(.5,0,.9,.5)}
+#paw{transition:transform .28s;pointer-events:none}
+#hand{pointer-events:none;animation:tap .8s ease-in-out infinite}
+@keyframes tap{50%{translate:0 -9px}}
+#say{position:absolute;top:2%;left:0;right:0;text-align:center;font-weight:800;font-size:clamp(24px,7vw,31px);line-height:1;color:var(--ink);pointer-events:none;padding:0 52px;text-wrap:balance}
+#mute{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;background:#3a223026;color:var(--ink)}
+#mute svg{width:20px;height:20px;display:block;margin:auto}
+#end{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:16% 24px 0;text-align:center;background:#3a2230b8}
+#end.on{display:flex}
+#end b{font-size:38px;line-height:1;font-weight:800;text-wrap:balance}
+#cta{background:var(--coral);color:#fff;font-weight:800;font-size:26px;padding:12px 46px;border-radius:999px;margin-top:8px;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+#again{background:#fff3;padding:8px 20px;border-radius:999px;min-height:44px}
+</style>
+<section id="ad" aria-label="Playable ad prototype">
+<svg class="game" viewBox="0 0 390 760" id="g">
+  <defs>
+    <g id="i-sock"><path d="M-15-38h30v36q0 8 8 12l10 6q12 8 3 19-8 9-21 2l-21-11q-9-6-9-17z" fill="#ef4f6b"/><path d="M-15-38h30v13h-30z" fill="#fff"/><path d="M-15-13h30v9h-30z" fill="#ffb3c0" stroke="none"/></g>
+    <g id="i-book"><rect x="-40" y="-28" width="80" height="56" rx="6" fill="#3f7fe0"/><path d="M-26-28v56" /><rect x="-12" y="-14" width="38" height="17" rx="3" fill="#fff3dc"/></g>
+    <g id="i-tee"><path d="M-22-36-48-20-37 4-25-3v40h50V-3L37 4 48-20 22-36Q0-18-22-36z" fill="#9a6be0"/><circle cy="8" r="9" fill="#ffcf5c"/></g>
+    <g id="i-ball"><circle r="31" fill="#4fbf67"/><path d="M-27-15Q0 2 27-15M-27 15Q0-2 27 15" fill="none" stroke="#fff"/></g>
+    <g id="i-mug"><path d="M20-12h9q11 0 11 12t-11 12h-9" fill="none" stroke-width="8"/><path d="M20-12h9q11 0 11 12t-11 12h-9" fill="none" stroke="#fff" stroke-width="3"/><path d="M-26-27h48v42q0 12-12 12h-24q-12 0-12-12z" fill="#fff"/><path d="M-25-8h46v11h-46z" fill="#ff6a4d" stroke="none"/></g>
+    <g id="i-duck"><path d="M-36 4q6 6 15 2 4-14 0-22a19 19 0 1 1 35 8q20-2 24 4 0 34-36 34-36 0-38-26z" fill="#ffc93c"/><path d="M-22-20-38-15-23-9z" fill="#ff8436"/><circle cx="-6" cy="-21" r="3.4" fill="#3a2230"/></g>
+    <g id="i-car"><path d="M-42 14v-14q0-7 8-8l10-2 10-14h24l12 14 12 3q8 2 8 9v12z" fill="#ff8436"/><path d="M-9-18h9v9h-17zM6-18h8l8 9H6z" fill="#d8f1ff"/><circle cx="-22" cy="15" r="9" fill="#3a2230"/><circle cx="22" cy="15" r="9" fill="#3a2230"/></g>
+  </defs>
+  <!-- room -->
+  <rect width="390" height="440" fill="#ffcf87"/><rect y="432" width="390" height="328" fill="#c9764b"/><rect y="424" width="390" height="12" fill="#fff3dc"/>
+  <path d="M0 500h390M0 570h390M0 640h390M90 436v64M260 436v64M170 570v70M320 570v70" stroke="#a85c36" stroke-width="2" fill="none"/>
+  <g stroke="#3a2230" stroke-width="3"><rect x="30" y="196" width="104" height="82" rx="4" fill="#fff3dc"/><path d="M40 268l24-34 18 20 14-14 28 28z" fill="#2f7c80"/><circle cx="104" cy="222" r="9" fill="#ff6a4d"/></g>
+  <g stroke="#3a2230" stroke-width="3"><path d="M36 452v-86q0-26 26-26h202q26 0 26 26v86z" fill="#2f7c80"/><path d="M163 344v80" /><rect x="14" y="386" width="42" height="84" rx="18" fill="#3b9094"/><rect x="270" y="386" width="42" height="84" rx="18" fill="#3b9094"/><rect x="48" y="418" width="230" height="50" rx="12" fill="#3b9094"/></g>
+  <ellipse cx="195" cy="566" rx="186" ry="76" fill="#ffe2b0" stroke="#3a2230" stroke-width="3"/><ellipse cx="195" cy="566" rx="160" ry="60" fill="none" stroke="#ff6a4d" stroke-width="6"/>
+  <g stroke="#3a2230" stroke-width="3"><rect x="272" y="306" width="110" height="12" rx="3" fill="#a85c36"/></g>
+  <g id="vase"><g stroke="#3a2230" stroke-width="3"><path d="M352 268q-16-22-10-38M356 268q14-20 12-32" fill="none" stroke="#4f9a4f" stroke-width="5"/><path d="M340 264h30l-4 14q12 16-1 27h-20q-13-11-1-27z" fill="#ff6a4d"/></g></g>
+  <path id="tail" d="M236 520Q318 520 322 462q2-28-14-30" fill="none" stroke="#3b2c4a" stroke-width="17" stroke-linecap="round"/>
+  <g id="cat"><g stroke="#241a30" stroke-width="3" fill="#3b2c4a">
+    <path d="M-52 62q-10-70 52-72 62 2 52 72z"/><path d="M-44-58-40-96-12-76q12-4 24 0l28-20 4 38q8 14 4 30-8 28-44 28t-44-28q-4-16 0-30z"/></g>
+    <path d="M-35-84l2 16 10-7zM35-84l-2 16-10-7z" fill="#ff9aa8"/>
+    <g class="eye"><ellipse cx="-19" cy="-42" rx="11" ry="12" fill="#ffd84d"/><ellipse cx="-17" cy="-42" rx="4.5" ry="9" fill="#241a30"/></g>
+    <g class="eye"><ellipse cx="19" cy="-42" rx="11" ry="12" fill="#ffd84d"/><ellipse cx="21" cy="-42" rx="4.5" ry="9" fill="#241a30"/></g>
+    <path d="M-5-26h10l-5 6z" fill="#ff9aa8"/><path d="M0-20v4q-5 6-10 2M0-16q5 6 10 2M-30-26l-26-5M-30-20l-26 3M30-26l26-5M30-20l26 3" stroke="#d9cbe8" stroke-width="2" fill="none"/>
+    <ellipse cx="-20" cy="60" rx="17" ry="10" fill="#fff3dc" stroke="#241a30" stroke-width="3"/><ellipse cx="20" cy="60" rx="17" ry="10" fill="#fff3dc" stroke="#241a30" stroke-width="3"/>
+  </g>
+  <g id="pile" stroke="#3a2230" stroke-width="3" stroke-linejoin="round"></g>
+  <g id="tray"><rect x="0" y="664" width="390" height="96" fill="#3a2230"/></g>
+  <g id="orders"></g>
+  <g id="ring" style="display:none;cursor:pointer"><circle cx="330" cy="270" r="62" fill="#fff" fill-opacity=".25" stroke="#ff6a4d" stroke-width="6" stroke-dasharray="14 9"/></g>
+  <g id="fly" stroke="#3a2230" stroke-width="3" stroke-linejoin="round"></g>
+  <g id="paw" style="transform:translate(450px,700px)"><rect x="-22" y="-20" width="260" height="42" rx="20" fill="#3b2c4a" stroke="#fff3dc" stroke-width="3"/><circle cx="0" cy="1" r="27" fill="#fff3dc" stroke="#241a30" stroke-width="3"/><path d="M-13-6v14M0-8v16M13-6v14" stroke="#241a30" stroke-width="3" stroke-linecap="round"/></g>
+  <g id="handw"><path id="hand" d="M-9-2c4 0 6 3 6 6v15l3-1c3 0 5 1 5 4 3-1 6 0 7 3 4 0 6 2 6 6v7c0 10-6 15-15 15H0c-6 0-10-2-13-7l-12-17c-3-4 1-8 6-6l4 3V4c0-3 2-6 6-6z" fill="#fff" stroke="#3a2230" stroke-width="3" stroke-linejoin="round"/></g>
+</svg>
+<div id="say"></div>
+<button id="mute" aria-label="Sound on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="wave" d="M17 9c1.6 1.8 1.6 4.2 0 6"/></svg></button>
+<div id="end"><b id="endt"></b><button id="cta">Play now</button><button id="again">Replay</button></div>
+</section>
+<style>
+#side h1{font-size:clamp(34px,5vw,50px);line-height:1;margin:6px 0 10px;font-weight:800}
+#side p,#how{margin:0 0 14px;max-width:54ch}
+#how{padding-left:1.2em}
+#watch{background:var(--coral);color:#fff;font-weight:700;border-radius:999px;min-height:44px;padding:8px 22px;margin-bottom:20px}
+#vars{display:grid;gap:8px;margin-bottom:20px}
+#vars button{text-align:left;background:#573748;border-radius:14px;padding:10px 16px;min-height:44px}
+#vars button[aria-pressed=true]{background:var(--honey);color:var(--ink)}
+#vars b{display:block;font-weight:700}
+#side h2{font-size:21px;margin:0 0 4px;font-weight:700}
+#log{list-style:none;margin:0 0 16px;padding:0;min-height:60px}
+#log li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #fff3;padding:4px 0}
+small{font-size:14px;opacity:.85;display:block;max-width:60ch}
+</style>
+<section id="side">
+  <h1>Find the cat</h1>
+  <p>A playable ad concept for a room-tidying puzzle. Something under the mess is moving.</p>
+  <ol id="how"><li>Tap things to tidy them. Each basket takes three of a kind.</li><li>Anything no basket wants goes to the tray. It holds five.</li><li>Clear the pile and you find the cat. Then watch the vase.</li></ol>
+  <button id="watch">Watch a sample run</button>
+  <div id="vars"></div>
+  <h2>Events this ad would report</h2>
+  <ul id="log"></ul>
+  <small>Concept prototype for a job application. All artwork is original. It is not made by, or connected to, any game studio, and the Play now button does not open a store.</small>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i), NS='http://www.w3.org/2000/svg';
+const VARS=[['A','Find the cat (control)','A tail sticks out of the pile, and the cat gets in the way.'],
+ ['B','No cat','The same room and the same rules, with only the pleasure of tidying. Shows how much the cat is worth.'],
+ ['C','Nearly full','The tray starts with three of its five places taken.']];
+// type, x, y, rotation. Drawn in this order, so later ones lie on top
+const PILE=[['duck',150,540,-8],['car',228,556,6],['duck',246,470,14],['mug',134,472,-12],['car',192,506,-14],['ball',190,436,0],['duck',86,590,10],
+ ['mug',228,512,16],['ball',152,502,30],['car',88,530,-6],['mug',312,592,8],['tee',196,548,12],['ball',278,560,0],['tee',122,446,-16],
+ ['tee',252,440,14],['book',190,482,-10],['book',112,566,14],['sock',160,524,24],['sock',240,508,-24],['book',300,536,-18],['sock',198,592,60]];
+const ORDER=['sock','book','tee','ball','mug','car','duck'];
+let variant='A',its,orders,next,tray,done,over,t0,taps,auto,busy,lastTap,swat,timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e};
+const at=(e,x,y,r=0,s=1)=>e.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;
+const say=s=>$('say').textContent=s;
+function log(n){if(t0==null)return;const li=document.createElement('li');for(const t of[n,((performance.now()-t0)/1000).toFixed(1)+' s'])li.append(Object.assign(document.createElement('span'),{textContent:t}));$('log').append(li)}
+
+let ac=null,muted=false;
+function tone(f,g2,d=.1,v=.07,type='sine'){if(muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;
+  o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(g2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const meow=()=>{tone(520,860,.16,.06,'triangle');setTimeout(()=>tone(860,430,.3,.06,'triangle'),150)};
+$('mute').onclick=()=>{muted=!muted;$('wave').style.display=muted?'none':''};
+
+function item([type,x,y,r],i){const e=el('g',{class:'it'},$('pile'));const w=el('g',{},e);el('use',{href:'#i-'+type},w);const o={type,x,y,r,e,i,where:'pile'};at(e,x,y,r);
+  e.addEventListener('pointerdown',ev=>{ev.preventDefault();auto=false;tap(o)});return o}
+function build(){
+  timers.forEach(clearTimeout);timers=[];
+  for(const i of['pile','fly','orders'])$(i).replaceChildren();
+  $('tray').replaceChildren($('tray').firstElementChild);
+  for(let i=0;i<5;i++)el('rect',{x:20+i*71,y:680,width:66,height:62,rx:14,fill:'#573748'},$('tray'));
+  its=PILE.map(item);tray=[];done=0;over=false;save=saved=false;$('ring').style.display='none';t0=null;taps=0;auto=false;busy=false;swat=false;lastTap=performance.now();
+  const cat=variant!=='B';$('cat').style.display=$('tail').style.display=cat?'':'none';$('tail').style.opacity=1;
+  $('cat').setAttribute('class','shut');at($('cat'),190,506);$('vase').style.transform='';at($('paw'),450,712);
+  $('log').replaceChildren();$('end').className='';
+  if(variant==='C')for(const ty of['duck','car','mug']){const o=its.find(o=>o.type===ty&&o.where==='pile');toTray(o)}
+  orders=[null,null];next=0;fill(0);fill(1);
+  say(cat?'Find the cat!':'Tidy this room!');
+  const s=its.find(o=>o.type==='sock'&&o.x===160);$('handw').style.display='';$('handw').setAttribute('transform',`translate(${s.x+14},${s.y+12})`);
+}
+function fill(k){
+  if(next>=ORDER.length){orders[k]=null;return}
+  const o={type:ORDER[next++],have:0,k,e:el('g',{class:'bk'},$('orders'))};orders[k]=o;
+  const x=o.x=k?292:98,e=o.e;at(e,x,-90);
+  el('path',{d:'M-78-34h156l-12 70q-2 10-12 10H-54q-10 0-12-10z',fill:'#fff3dc',stroke:'#3a2230','stroke-width':3},e);
+  el('path',{d:'M-72-8H72M-68 14H68',stroke:'#e8c793','stroke-width':3},e);
+  el('rect',{x:-84,y:-44,width:168,height:16,rx:8,fill:'#e0a45c',stroke:'#3a2230','stroke-width':3},e);
+  const g=el('g',{transform:'translate(-32,6) scale(.68)',stroke:'#3a2230','stroke-width':4,'stroke-linejoin':'round'},e);el('use',{href:'#i-'+o.type},g);
+  o.dots=[0,1,2].map(i=>el('circle',{cx:16+i*22,cy:6,r:8,fill:'#fff',stroke:'#3a2230','stroke-width':3},e));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>at(e,x,124)));
+  later(()=>{for(const t of[...tray])if(t.type===o.type&&o.have<3){tray.splice(tray.indexOf(t),1);give(t,o)}lay()},330);
+}
+const lay=()=>tray.forEach((t,i)=>at(t.e,53+i*71,711,0,.62));
+function toTray(o){o.where='tray';$('fly').append(o.e);tray.push(o);lay()}
+function give(o,b){o.where='basket';$('fly').append(o.e);b.have++;const n=b.have;o.e.getBoundingClientRect();at(o.e,b.x,112,o.r,.4);done++;
+  later(()=>{o.e.remove();b.dots[n-1].setAttribute('fill','#4fbf67');tone(420+n*120,700+n*160);
+    if(n===3){tone(700,1400,.18);later(()=>{at(b.e,b.x,-90);later(()=>{b.e.remove();fill(b.k)},260)},160)}},300);
+  if(done===PILE.length){over=true;later(finale,900)}
+  else if(variant!=='B'){if(done===5){$('cat').setAttribute('class','');log('Cat opens its eyes')}
+    if(done>=9&&!swat){swat=true;later(prank,500)}}}
+function start(){if(t0==null){t0=performance.now();log('First tap')}}
+function tap(o){
+  if(over||busy||o.where!=='pile')return;start();lastTap=performance.now();taps++;$('handw').style.display='none';
+  if(taps===1)say('Three of a kind in each basket');if(taps===3)say('');
+  const b=orders.find(b=>b&&b.type===o.type&&b.have<3);
+  if(b)give(o,b);else{toTray(o);tone(300,220);if(tray.length===5){busy=true;later(full,450)}}}
+// the cat bats one thing across the room
+function prank(){const c=its.filter(o=>o.where==='pile').pop();if(!c||over)return;meow();say('Hey!');at($('paw'),c.x+36,c.y);log('Cat joins in');
+  later(()=>{c.x=c.x>195?70:318;c.y=612;c.r+=220;$('pile').append(c.e);at(c.e,c.x,c.y,c.r);at($('paw'),470,c.y)},300);later(()=>{if(!over)say('')},1300)}
+// a full tray never ends the ad: three things go back to the floor
+function full(){log('Near fail');say(variant==='B'?'Tray full. Have another go!':'Tray full? The cat will fix that');if(variant!=='B')meow();
+  at($('paw'),330,712);later(()=>{if(variant!=='B')at($('paw'),200,712);for(const t of tray.splice(2)){t.where='pile';$('pile').append(t.e);at(t.e,t.x,t.y,t.r)}lay()},420);
+  later(()=>{at($('paw'),450,712);busy=false;lastTap=performance.now()},900);later(()=>{if(!over)say('')},1700)}
+function finale(){
+  log('Room tidy');
+  if(variant==='B'){say('');end('One room done. Ready for the next?');return}
+  say('Found you!');meow();$('tail').style.opacity=0;at($('cat'),190,520,0,1.25);
+  later(()=>{at($('cat'),302,282,0,.42);say('Wait...')},1100);
+  later(()=>{at($('cat'),314,282,12,.42);say('Stop the cat! Tap it!');save=true;$('ring').style.display=''},1900);
+  later(()=>{if(saved)return;save=false;$('ring').style.display='none';log('Vase falls');$('vase').style.transform='translate(-60px,330px) rotate(-150deg)';$('vase').style.transformOrigin='355px 285px'},4100);
+  later(()=>{if(saved)return;tone(180,60,.35,.14,'sawtooth');say('Oh no.');
+    PILE.forEach((p,i)=>{const o=item(p,i);o.where='show';o.e.style.transition='none';at(o.e,p[1],-120-i*8,p[3]);o.e.getBoundingClientRect();later(()=>{o.e.style.transition='';o.e.classList.add('drop');at(o.e,p[1],p[2],p[3])},20+i*32)})},4750);
+  later(()=>{if(!saved)end('The cat did it again.')},6200)}
+let save=false,saved=false;
+function stopCat(){if(!save||saved)return;saved=true;save=false;$('ring').style.display='none';log('Player saves the vase');tone(700,1400,.2);
+  at($('cat'),296,282,-8,.42);say('Saved!');later(meow,500);later(()=>{at($('cat'),312,282,6,.42);say('For now.')},1100);later(()=>end('She will try again.'),2300)}
+for(const i of['cat','vase','ring'])$(i).addEventListener('pointerdown',e=>{e.preventDefault();stopCat()});
+function end(t){say('');$('endt').textContent=t;$('end').className='on';log('End card shown')}
+$('cta').onclick=()=>log('Play now tapped');$('again').onclick=build;
+
+setInterval(()=>{if(over||busy)return;const now=performance.now();
+  if(t0!=null&&now-t0>45000){over=true;log('Time limit');end(variant==='B'?'Nearly tidy. Finish it!':'So close. Where is that cat?');return}
+  const best=()=>{for(const b of orders){if(!b||b.have>2)continue;const c=its.filter(o=>o.where==='pile'&&o.type===b.type).pop();if(c)return c}};
+  if(auto&&now-lastTap>430){const c=best();if(c)tap(c)}
+  else if(!auto&&t0!=null&&now-lastTap>3500){lastTap=now-1200;const c=best();if(c){c.e.classList.add('hint');setTimeout(()=>c.e.classList.remove('hint'),2200)}}},110);
+$('watch').onclick=()=>{build();later(()=>{auto=true},900);if(innerWidth<761)$('ad').scrollIntoView({behavior:'smooth'})};
+const pick=()=>$('vars').innerHTML=VARS.map(v=>`<button data-v="${v[0]}" aria-pressed="${v[0]===variant}"><b>${v[0]}. ${v[1]}</b>${v[2]}</button>`).join('');
+$('vars').onclick=e=>{const b=e.target.closest('[data-v]');if(b){variant=b.dataset.v;pick();build()}};
+pick();build();
+window.__s=()=>({done,tray:tray.length,over,end:$('end').className});window.__its=()=>its.filter(o=>o.where==='pile').map(o=>o.type);window.__tap=t=>{const o=its.filter(o=>o.where==='pile'&&o.type===t).pop();if(o)tap(o)};
+}
+</script>
+</body>
+</html>
